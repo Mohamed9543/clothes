@@ -1,3 +1,5 @@
+import type { AvatarConfig } from '@libas/shared';
+import { UsersService } from '../users/users.service';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
@@ -28,6 +30,7 @@ export interface EnrichedLook {
   _id: string;
   userId: string;
   authorName: string;
+  authorAvatar: AvatarConfig | null;
   images: string[];
   caption: string | null;
   productIds: string[];
@@ -68,6 +71,7 @@ export class LooksService {
         ...obj,
         _id: obj._id.toString(),
         authorName,
+        authorAvatar: UsersService.publicAvatar(user),
         products: look.productIds.reduce<LookProductSummary[]>((summaries, id) => {
           const product = productMap.get(id);
           if (product) {

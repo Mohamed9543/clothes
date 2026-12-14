@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { User as UserIcon } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useAuth } from '@/context/auth-context';
+import { UserAvatar, profileAvatarOf } from '@/components/avatar-studio/user-avatar';
 
 export function AccountMenu() {
   const t = useTranslations('nav');
@@ -15,6 +16,7 @@ export function AccountMenu() {
   const { user, logout } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const profileAvatar = profileAvatarOf(user);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -34,7 +36,11 @@ export function AccountMenu() {
         aria-label={t('account')}
         aria-expanded={isOpen}
       >
-        <UserIcon className="h-5 w-5" />
+        {profileAvatar ? (
+          <UserAvatar avatar={profileAvatar} name={`${user?.firstName ?? ''} ${user?.lastName ?? ''}`} className="h-8 w-8 ring-2 ring-border" />
+        ) : (
+          <UserIcon className="h-5 w-5" />
+        )}
       </button>
 
       {isOpen && (

@@ -8,6 +8,7 @@ import { localize } from '@/lib/localized';
 import { serverApiFetch } from '@/lib/server-api';
 import { buildAlternates, resolveOgImage } from '@/lib/seo';
 import type { Look } from '@/types';
+import { UserAvatar } from '@/components/avatar-studio/user-avatar';
 
 export async function generateMetadata({
   params,
@@ -52,7 +53,10 @@ export default async function LookDetailPage({
       </div>
 
       <div className="mt-6 flex items-center justify-between">
-        <p className="font-medium">{look.authorName}</p>
+        <div className="flex items-center gap-3">
+          <UserAvatar avatar={look.authorAvatar} name={look.authorName} className="h-10 w-10" />
+          <p className="font-medium">{look.authorName}</p>
+        </div>
         <LikeButton lookId={look._id} initialLikeCount={look.likeCount} />
       </div>
 

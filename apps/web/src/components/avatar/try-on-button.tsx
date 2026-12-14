@@ -18,7 +18,7 @@ export function TryOnButton({ product }: { product: Product }) {
     return null;
   }
 
-  if (user?.avatarUrl && user.avatarDisabled) {
+  if (user?.avatarDisabled) {
     return (
       <Link href="/avatar" className="block text-center text-sm text-brand-terracotta underline">
         {t('avatarDisabledMessage')}
@@ -26,9 +26,11 @@ export function TryOnButton({ product }: { product: Product }) {
     );
   }
 
-  if (!user?.avatarUrl) {
+  // Every signed-in shopper can try on: the fitting room draws the clothes on
+  // their 2D avatar, or on the default one with a nudge to create their own.
+  if (!user) {
     return (
-      <Link href="/avatar" className="block text-center text-sm text-brand-terracotta underline">
+      <Link href="/login" className="block text-center text-sm text-brand-terracotta underline">
         {t('createAvatarFirst')}
       </Link>
     );

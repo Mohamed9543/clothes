@@ -23,6 +23,7 @@ import { ReturnsModule } from './returns/returns.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { SizeAssistantModule } from './size-assistant/size-assistant.module';
 import { StatsModule } from './stats/stats.module';
+import { TryOnModule } from './try-on/try-on.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { UsersModule } from './users/users.module';
 import { WishlistModule } from './wishlist/wishlist.module';
@@ -57,6 +58,7 @@ import { WishlistModule } from './wishlist/wishlist.module';
     AuditLogsModule,
     PushModule,
     LooksModule,
+    TryOnModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })

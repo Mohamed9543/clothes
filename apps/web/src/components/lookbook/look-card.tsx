@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Heart } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { Look } from '@/types';
+import { UserAvatar } from '@/components/avatar-studio/user-avatar';
 
 export function LookCard({ look }: { look: Look }) {
   return (
@@ -21,7 +22,10 @@ export function LookCard({ look }: { look: Look }) {
         />
       </div>
       <div className="flex items-center justify-between p-3">
-        <p className="truncate text-sm font-medium">{look.authorName}</p>
+        <div className="flex min-w-0 items-center gap-2">
+          <UserAvatar avatar={look.authorAvatar} name={look.authorName} className="h-6 w-6 text-[11px]" />
+          <p className="truncate text-sm font-medium">{look.authorName}</p>
+        </div>
         <span className="flex shrink-0 items-center gap-1 text-xs text-muted">
           <Heart className="h-3.5 w-3.5" fill={look.likeCount > 0 ? 'currentColor' : 'none'} />
           {look.likeCount}

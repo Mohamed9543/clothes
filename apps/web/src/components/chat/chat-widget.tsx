@@ -7,7 +7,7 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { useAuth } from '@/context/auth-context';
 import { AddOutfitToCartButton } from '@/components/add-outfit-to-cart-button';
 import { apiFetch } from '@/lib/api';
-import { AUTH_PATHS } from '@/lib/auth-paths';
+import { AUTH_PATHS, IMMERSIVE_PATHS } from '@/lib/auth-paths';
 import { ChatProductCard } from './chat-product-card';
 import type { ChatComposedOutfit, ChatReply, ChatToolProduct, Conversation } from '@/types';
 
@@ -24,7 +24,7 @@ export function ChatWidget() {
   const t = useTranslations('chat');
   const { user } = useAuth();
   const pathname = usePathname();
-  const isAuthPage = AUTH_PATHS.includes(pathname);
+  const isAuthPage = AUTH_PATHS.includes(pathname) || IMMERSIVE_PATHS.includes(pathname);
 
   const [isOpen, setIsOpen] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);

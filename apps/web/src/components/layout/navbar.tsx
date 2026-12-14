@@ -9,6 +9,7 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { AUTH_PATHS } from '@/lib/auth-paths';
 import { AccountMenu } from './account-menu';
 import { LocaleSwitcher } from './locale-switcher';
+import { MobileMenu } from './mobile-menu';
 import { NotificationBell } from './notification-bell';
 import { SearchBar } from './search-bar';
 import { ThemeToggle } from './theme-toggle';
@@ -24,15 +25,17 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+      <div className="relative mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:gap-4 sm:px-4">
+        {!isAuthPage && <MobileMenu isAdmin={user?.role === 'admin'} />}
+
         {user?.role !== 'admin' && (
-          <Link href="/" className="shrink-0 text-xl font-semibold tracking-tight text-foreground">
+          <Link href="/" className="shrink-0 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
             {tBrand('name')}
           </Link>
         )}
 
         {!isAuthPage && (
-          <nav className="hidden items-center gap-5 text-sm font-medium md:flex">
+          <nav className="hidden items-center gap-5 text-sm font-medium lg:flex">
             {user?.role === 'admin' ? (
               <Link
                 href="/admin"
@@ -58,9 +61,12 @@ export function Navbar() {
 
         {!isAuthPage && user?.role !== 'admin' && <SearchBar />}
 
-        <div className="ms-auto flex items-center gap-3">
-          <ThemeToggle />
-          <LocaleSwitcher />
+        <div className="ms-auto flex items-center gap-1 sm:gap-3">
+          {/* On phones these live in the menu; on the auth pages there is no menu. */}
+          <div className={isAuthPage ? 'flex items-center gap-1 sm:gap-3' : 'hidden items-center gap-3 lg:flex'}>
+            <ThemeToggle />
+            <LocaleSwitcher />
+          </div>
 
           {!isAuthPage && user?.role !== 'admin' && (
             <Link

@@ -1,3 +1,4 @@
+import type { AvatarConfig } from '@libas/shared';
 import type { Governorate } from '@libas/shared';
 
 export { Governorate, ALL_GOVERNORATES } from '@libas/shared';
@@ -94,6 +95,7 @@ export interface Review {
   productId: string;
   userId: string;
   authorName: string;
+  authorAvatar?: AvatarConfig | null;
   rating: number;
   comment: string;
   fit: ReviewFit | null;
@@ -125,6 +127,7 @@ export interface Look {
   _id: string;
   userId: string;
   authorName: string;
+  authorAvatar?: AvatarConfig | null;
   images: string[];
   caption: string | null;
   productIds: string[];
@@ -274,6 +277,8 @@ export interface User {
   usualSize: string | null;
   fitPreference: FitPreference | null;
   loyaltyPoints: number;
+  avatarConfig: AvatarConfig | null;
+  useAvatarAsProfilePicture: boolean;
 }
 
 export type SizeConfidence = 'high' | 'medium' | 'low' | 'none';

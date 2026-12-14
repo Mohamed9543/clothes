@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useAuth } from '@/context/auth-context';
 import { API_URL, apiFetch, apiUpload, ApiError } from '@/lib/api';
 import type { ReviewFit, ProductReviewsResult } from '@/types';
+import { UserAvatar } from '@/components/avatar-studio/user-avatar';
 
 const FITS: ReviewFit[] = ['small', 'true_to_size', 'large'];
 
@@ -105,6 +106,7 @@ export function ProductReviews({ slug }: { slug: string }) {
           <div key={review._id} className="rounded-xl border border-border bg-surface p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
+                <UserAvatar avatar={review.authorAvatar} name={review.authorName} className="h-8 w-8 text-sm" />
                 <p className="font-medium">{review.authorName}</p>
                 <span
                   title={t('verifiedPurchase')}

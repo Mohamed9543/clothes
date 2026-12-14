@@ -47,5 +47,6 @@ mkdirSync(UPLOADS_DIR, { recursive: true });
       inject: [ConfigService, LocalDiskProvider, S3Provider],
     },
   ],
+  exports: [STORAGE_PROVIDER],
 })
 export class UploadsModule {}

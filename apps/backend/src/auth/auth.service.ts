@@ -1,3 +1,4 @@
+import type { AvatarConfig } from '@libas/shared';
 import { createHmac, randomBytes, randomInt } from 'crypto';
 import {
   BadRequestException,
@@ -44,6 +45,8 @@ export interface SafeUser {
   weightKg: number | null;
   gender: string | null;
   loyaltyPoints: number;
+  avatarConfig: AvatarConfig | null;
+  useAvatarAsProfilePicture: boolean;
 }
 
 function toSafeUser(user: UserDocument): SafeUser {
@@ -60,6 +63,8 @@ function toSafeUser(user: UserDocument): SafeUser {
     weightKg: user.weightKg,
     gender: user.gender,
     loyaltyPoints: user.loyaltyPoints,
+    avatarConfig: user.avatarConfig ?? null,
+    useAvatarAsProfilePicture: user.useAvatarAsProfilePicture ?? false,
   };
 }
 

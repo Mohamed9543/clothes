@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
-import { AUTH_PATHS } from '@/lib/auth-paths';
+import { AUTH_PATHS, IMMERSIVE_PATHS } from '@/lib/auth-paths';
 
 export function Footer() {
   const t = useTranslations('footer');
@@ -11,7 +11,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   const pathname = usePathname();
 
-  if (AUTH_PATHS.includes(pathname)) {
+  if (AUTH_PATHS.includes(pathname) || IMMERSIVE_PATHS.includes(pathname)) {
     return null;
   }
 

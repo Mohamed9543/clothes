@@ -1,9 +1,10 @@
 'use client';
 
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import { GARMENT_SLOTS, slotsForType } from '@/lib/garment-slots';
+import { GARMENT_SLOTS, slotsForProduct } from '@/lib/garment-slots';
 import { productColors } from '@/lib/product-variants';
 import type { GarmentSlot } from '@/lib/garment-slots';
+import type { ProductLike } from '@/lib/avatar/try-on';
 import type { Product, ProductType } from '@/types';
 
 export interface FittingRoomItem {
@@ -12,6 +13,8 @@ export interface FittingRoomItem {
   name: string;
   image: string | null;
   modelUrl: string | null;
+  /** What the garment is (type, names, description), read to dress the 3D avatar. */
+  source: ProductLike;
   availableColors: string[];
   selectedColor: string;
 }
@@ -36,7 +39,8 @@ export function FittingRoomProvider({ children }: { children: React.ReactNode })
   const [isOpen, setIsOpen] = useState(false);
 
   const addProduct = useCallback((product: Product, name: string) => {
-    const slots = slotsForType(product.type);
+    const source = { type: product.type, name: product.name, description: product.description };
+    const slots = slotsForProduct(source);
     const colors = productColors(product);
     const item: FittingRoomItem = {
       productId: product._id,
@@ -44,6 +48,7 @@ export function FittingRoomProvider({ children }: { children: React.ReactNode })
       name,
       image: product.images[0] ?? null,
       modelUrl: product.modelUrl,
+      source,
       availableColors: colors,
       selectedColor: colors[0] ?? '',
     };
@@ -55,7 +60,7 @@ export function FittingRoomProvider({ children }: { children: React.ReactNode })
       // clear the robe from every slot it was covering.
       for (const slot of GARMENT_SLOTS) {
         const occupant = next[slot];
-        if (occupant && slotsForType(occupant.type).some((s) => slots.includes(s))) {
+        if (occupant && slotsForProduct(occupant.source).some((s) => slots.includes(s))) {
           delete next[slot];
         }
       }

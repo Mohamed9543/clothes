@@ -11,7 +11,7 @@ const LABELS: Record<Locale, string> = {
   en: 'English',
 };
 
-export function LocaleSwitcher() {
+export function LocaleSwitcher({ className }: { className?: string } = {}) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -24,7 +24,7 @@ export function LocaleSwitcher() {
         const nextLocale = event.target.value as Locale;
         router.replace(pathname, { locale: nextLocale });
       }}
-      className="rounded-md border border-border bg-surface px-2 py-1.5 text-sm"
+      className={className ?? 'rounded-md border border-border bg-surface px-2 py-1.5 text-sm'}
     >
       {routing.locales.map((value) => (
         <option key={value} value={value}>

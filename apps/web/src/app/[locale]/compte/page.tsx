@@ -7,6 +7,7 @@ import { LOYALTY_TND_PER_POINT_REDEEMED } from '@libas/shared';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/context/auth-context';
 import { PushToggle } from '@/components/push-toggle';
+import { UserAvatar, profileAvatarOf } from '@/components/avatar-studio/user-avatar';
 
 export default function AccountPage() {
   const t = useTranslations('account');
@@ -37,9 +38,13 @@ export default function AccountPage() {
       {user && (
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface p-5">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-terracotta text-lg font-semibold text-white">
-              {initials || <UserIcon className="h-6 w-6" />}
-            </div>
+            {profileAvatarOf(user) ? (
+              <UserAvatar avatar={profileAvatarOf(user)} name={`${user.firstName} ${user.lastName}`} className="h-14 w-14" />
+            ) : (
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-terracotta text-lg font-semibold text-white">
+                {initials || <UserIcon className="h-6 w-6" />}
+              </div>
+            )}
             <div>
               <p className="font-medium">
                 {user.firstName} {user.lastName}

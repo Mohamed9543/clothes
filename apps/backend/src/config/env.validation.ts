@@ -13,6 +13,13 @@ export const envSchema = z.object({
   // for its presence and fails only the chat/translation endpoints if it's missing.
   GEMINI_API_KEY: z.string().default(''),
   GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+  // Realistic AI try-on (photo of the user's avatar wearing the chosen products).
+  // Uses the same GEMINI_API_KEY; image models need billing enabled on that key.
+  TRYON_IMAGE_MODEL: z.string().default('gemini-2.5-flash-image'),
+  // New renders a user may generate per 24 h (cached repeats don't count).
+  TRYON_DAILY_LIMIT: z.coerce.number().int().min(0).default(15),
+  // Hosts product photos may be downloaded from (comma-separated), besides /uploads.
+  TRYON_IMAGE_HOSTS: z.string().default('images.unsplash.com'),
   // Which PaymentProvider implementation to wire up. Only 'mock' is implemented
   // in Phase 1 (no Konnect/Flouci merchant account yet) — 'konnect'/'flouci'
   // fail loudly at startup rather than silently falling back to mock.

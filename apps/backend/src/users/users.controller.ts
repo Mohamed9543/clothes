@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Delete, Get, NotFoundException, Param, Patch, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, NotFoundException, Param, Patch, Put, UseGuards } from '@nestjs/common';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -6,6 +6,7 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import type { JwtAccessPayload } from '../auth/strategies/jwt-access.strategy';
 import { OrdersService } from '../orders/orders.service';
 import { BlockUserDto } from './dto/block-user.dto';
+import { SaveAvatarDto, SetAvatarProfilePictureDto } from './dto/save-avatar.dto';
 import { SetAvatarStatusDto } from './dto/set-avatar-status.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UpdateUserAdminDto } from './dto/update-user-admin.dto';
@@ -32,6 +33,8 @@ function toSelfUserView(user: UserDocument) {
     usualSize: user.usualSize,
     fitPreference: user.fitPreference,
     loyaltyPoints: user.loyaltyPoints,
+    avatarConfig: user.avatarConfig ?? null,
+    useAvatarAsProfilePicture: user.useAvatarAsProfilePicture ?? false,
   };
 }
 
@@ -65,6 +68,36 @@ export class UsersController {
   async updateProfile(@CurrentUser() user: JwtAccessPayload, @Body() dto: UpdateProfileDto) {
     const updated = await this.usersService.updateProfile(user.sub, dto);
     return toSelfUserView(updated);
+  }
+
+  @Get('me/avatar')
+  async getAvatar(@CurrentUser() user: JwtAccessPayload) {
+    const found = await this.usersService.findById(user.sub);
+    if (!found) {
+      throw new NotFoundException('User not found');
+    }
+    return UsersService.avatarView(found);
+  }
+
+  @Put('me/avatar')
+  async saveAvatar(@CurrentUser() user: JwtAccessPayload, @Body() dto: SaveAvatarDto) {
+    const updated = await this.usersService.saveAvatarConfig(user.sub, dto.config, dto.useAsProfilePicture);
+    return UsersService.avatarView(updated);
+  }
+
+  @Delete('me/avatar')
+  async resetAvatar(@CurrentUser() user: JwtAccessPayload) {
+    const updated = await this.usersService.resetAvatarConfig(user.sub);
+    return UsersService.avatarView(updated);
+  }
+
+  @Patch('me/avatar/profile-picture')
+  async setAvatarProfilePicture(
+    @CurrentUser() user: JwtAccessPayload,
+    @Body() dto: SetAvatarProfilePictureDto,
+  ) {
+    const updated = await this.usersService.setAvatarAsProfilePicture(user.sub, dto.enabled);
+    return UsersService.avatarView(updated);
   }
 
   @Delete('me/body-profile')

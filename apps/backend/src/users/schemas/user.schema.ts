@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
+import { HydratedDocument, SchemaTypes } from 'mongoose';
+import type { AvatarConfig } from '@libas/shared';
 
 export type UserDocument = HydratedDocument<User>;
 
@@ -104,6 +105,21 @@ export class User {
 
   @Prop({ default: false })
   avatarDisabled: boolean;
+
+  // Stylised 2D avatar (avatar editor). Stored as the validated structured
+  // config — the image is rendered from it on the client, so there is a single
+  // document per user and no image files to keep in sync. Validated by
+  // validateAvatarConfig() from @libas/shared before every write.
+  @Prop({ type: SchemaTypes.Mixed, default: null })
+  avatarConfig: AvatarConfig | null;
+
+  @Prop({ type: Date, default: null })
+  avatarConfigUpdatedAt: Date | null;
+
+  // When true, the stylised avatar is shown wherever the user's profile
+  // picture appears (navbar, reviews, lookbook...).
+  @Prop({ default: false })
+  useAvatarAsProfilePicture: boolean;
 
   createdAt: Date;
 }
